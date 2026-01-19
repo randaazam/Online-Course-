@@ -1,0 +1,35 @@
+﻿@model Student
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<form asp-action="Add" asp-controller="Student" method="post">
+    <input type="hidden" asp-for="StudentId"/>
+<div>
+<label asp-for="Name"> Student Name </label>
+<input asp-for="Name"/>
+</div>
+    <div>
+        <label asp-for="Average"> Average</label>
+        <input asp-for="Average" />
+    </div>
+<div>
+
+</div>
+    <div>
+        <label asp-for="CorseId"> Course</label>
+        <select asp-for="CorseId">
+            <option value="">Select your Course</option>
+            @foreach (Corse c in ViewBag.Corses)
+            {
+                <option value="@c.CorseId">@c.CorseName</option>
+            }
+        </select>
+    </div>
+<div>
+<label asp-for="Password"> Password</label>
+<input type="password" asp-for="Password"/>
+</div>
+<button type="submit"> Add Student</button>
+</form>
